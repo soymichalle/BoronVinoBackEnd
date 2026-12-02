@@ -6,5 +6,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 //import java.util.List;
 //import java.util.Optional
 
-public class ProveedorRepository extends JpaRepository<Proveedor, Long> {
+public interface ProveedorRepository extends JpaRepository<Proveedor, Long> {
 }

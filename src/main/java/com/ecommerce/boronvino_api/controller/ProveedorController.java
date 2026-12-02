@@ -1,11 +1,14 @@
 package com.ecommerce.boronvino_api.controller;
 
+import com.ecommerce.boronvino_api.dto.request.ProveedorRequest;
+import com.ecommerce.boronvino_api.dto.response.ProveedorResponse;
+import com.ecommerce.boronvino_api.model.Proveedor;
+import com.ecommerce.boronvino_api.service.ProveedorService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -15,43 +18,36 @@ public class ProveedorController {
 
     private final ProveedorService proveedorService;
 
-    public ProveedorController(ProductoService productoService) {
-        this.productoService = productoService;
+    public ProveedorController(ProveedorService proveedorService) {
+        this.proveedorService = proveedorService;
     }
 
     @GetMapping
-    public List<ProductoResponse> listar() {
-        List<ProductoResponse> respuesta = new ArrayList<>();
-        for (Producto producto : productoService.listar()) {
-            respuesta.add(ProductoResponse.desde(producto));
-        }
-        return respuesta;
+    public List<ProveedorResponse> listar() {
+        return proveedorService.listar()
+                .stream()
+                .map(ProveedorResponse::desde)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductoResponse> buscarPorId(@PathVariable Long id) {
-        Optional<Producto> encontrado = productoService.buscarPorId(id);
-        if (encontrado.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(ProductoResponse.desde(encontrado.get()));
+    public ResponseEntity<ProveedorResponse> buscarPorId(@PathVariable Long id) {
+        Proveedor proveedor = proveedorService.buscarPorId(id);
+        return ResponseEntity.ok(ProveedorResponse.desde(proveedor));
     }
 
     @PostMapping
-    public ResponseEntity<ProductoResponse> crear(@Valid @RequestBody ProductoRequest request) {
-        Optional<Producto> creado = productoService.crear(request);
-        if (creado.isEmpty()) {
-            return ResponseEntity.badRequest().build();
-        }
-        return ResponseEntity.status(HttpStatus.CREATED).body(ProductoResponse.desde(creado.get()));
+    public ResponseEntity<ProveedorResponse> crear(@Valid @RequestBody ProveedorRequest request) {
+        Proveedor creado = proveedorService.crear(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(ProveedorResponse.desde(creado));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id, @Valid @RequestBody ProductoRequest request) {
-        Optional<Producto> actualizado = productoService.actualizar(id, request);
-        if (actualizado.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(ProductoResponse.desde(actualizado.get()));
+    public ResponseEntity<ProveedorResponse> actualizar(@PathVariable Long id, @Valid @RequestBody ProveedorRequest request) {
+        Proveedor actualizado = proveedorService.actualizar(id, request);
+
+        return ResponseEntity.ok(ProveedorResponse.desde(actualizado));
     }
 }
