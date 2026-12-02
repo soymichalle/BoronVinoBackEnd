@@ -1,5 +1,6 @@
 package com.ecommerce.boronvino_api.service;
 
+import com.ecommerce.boronvino_api.dto.request.ProveedorRequest;
 import com.ecommerce.boronvino_api.model.Proveedor;
 import com.ecommerce.boronvino_api.repository.ProveedorRepository;
 import org.springframework.stereotype.Service;
@@ -21,34 +22,32 @@ public class ProveedorService {
         return proveedorRepository.findAll();
     }
 
-    public Optional<Proveedor> buscarPorId(Long id) {
-        return proveedorRepository.findById(id);
+    public Proveedor buscarPorId(Long id) {
+        return proveedorRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException(
+                        "No existe el plan con id " + id
+                ));
     }
 
-    public Optional<Proveedor> crear(ProveerdorRequest request) {
+    public Proveedor crear(ProveedorRequest request) {
         Proveedor nuevo = request.aEntidad();
-        return Optional.of(proveedorRepository.save(nuevo));
+        return proveedorRepository.save(nuevo);
     }
 
-    public Optional<Producto> actualizar(Long id, ProductoRequest request) {
-        Optional<Producto> encontrado = productoRepository.findById(id);
-        Optional<Categoria> categoria = categoriaRepository.findById(request.categoriaId());
-        if (encontrado.isEmpty() || categoria.isEmpty()) {
-            return Optional.empty();
-        }
-        Producto producto = encontrado.get();
-        producto.setNombre(request.nombre());
-        producto.setDescripcion(request.descripcion());
-        producto.setPrecio(request.precio());
-        producto.setCategoria(categoria.get());
-        return Optional.of(productoRepository.save(producto));
+    public Proveedor actualizar(Long id, ProveedorRequest request) {
+        Proveedor encontrado = buscarPorId(id);
+
+        encontrado.setNombre(request.nombre());
+        encontrado.setCorreo_electronico(request.correo_electronico());
+        encontrado.setTelefono(request.telefono());
+        encontrado.setCiudad(request.ciudad());
+        encontrado.setNit(request.nit());
+
+        return proveedorRepository.save(encontrado);
     }
 
-    public boolean eliminar(Long id) {
-        if (!productoRepository.existsById(id)) {
-            return false;
-        }
-        productoRepository.deleteById(id);
-        return true;
+    public void eliminar(Long id) {
+        Proveedor encontrado = buscarPorId(id);
+        proveedorRepository.delete(encontrado);
     }
 }

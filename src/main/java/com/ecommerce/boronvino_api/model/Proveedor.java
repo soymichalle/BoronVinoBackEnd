@@ -2,9 +2,6 @@ package com.ecommerce.boronvino_api.model;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Entity
 @Table(name = "proveedores")
 public class Proveedor {
@@ -14,6 +11,7 @@ public class Proveedor {
     private Long id_proveedor;
     private String nombre;
     private String correo_electronico;
+    private String telefono;
     private String ciudad;
     private String nit;
 
@@ -35,6 +33,10 @@ public class Proveedor {
         return correo_electronico;
     }
 
+    public String getTelefono() {
+        return telefono;
+    }
+
     public String getCiudad() {
         return ciudad;
     }
@@ -49,6 +51,10 @@ public class Proveedor {
 
     public void setCorreo_electronico(String correo_electronico) {
         this.correo_electronico = correo_electronico;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 
     public void setCiudad(String ciudad) {
