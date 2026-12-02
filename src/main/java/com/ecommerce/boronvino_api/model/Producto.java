@@ -2,6 +2,7 @@ package com.ecommerce.boronvino_api.model;
 
 import jakarta.persistence.*;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
 @Table(name = "producto")
@@ -19,7 +20,12 @@ public class Producto {
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    @OneToMany(mappedBy = "producto")
+    @JsonManagedReference
+    @OneToMany(
+            mappedBy = "producto",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List <Imagen> imagenes;
 
     public Producto(){}
@@ -84,11 +90,11 @@ public class Producto {
         this.categoria = categoria;
     }
 
-    public Imagen getImagen() {
+    public List<Imagen> getImagenes() {
         return imagenes;
     }
 
-    public void setImagen(List<Imagen> imagenes) {
+    public void setImagenes(List<Imagen> imagenes) {
         this.imagenes = imagenes;
     }
 }
