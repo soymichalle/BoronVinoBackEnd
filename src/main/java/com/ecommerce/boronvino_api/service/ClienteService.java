@@ -34,12 +34,27 @@ public class ClienteService {
         return clienteRepository.save(cliente);
     }
 
+    public Cliente actualizarCliente(Long id, Cliente clienteActualizado) {
+        Cliente clienteExistente = buscarCliente(id);
+
+        clienteExistente.setNombre(clienteActualizado.getNombre());
+        clienteExistente.setCorreoElectronico(clienteActualizado.getCorreoElectronico());
+        clienteExistente.setNumeroTelefono(clienteActualizado.getNumeroTelefono());
+        clienteExistente.setContrasena(clienteActualizado.getContrasena());
+        clienteExistente.setPermisos(clienteActualizado.getPermisos());
+
+        return clienteRepository.save(clienteExistente);
+    }
+
+
+
     public void eliminarCliente(Long id) {
         if (!clienteRepository.existsById(id)) {
             throw new RuntimeException("No se encontró un cliente con el ID: " + id);
         }
         clienteRepository.deleteById(id);
     }
+
 
 
 }
