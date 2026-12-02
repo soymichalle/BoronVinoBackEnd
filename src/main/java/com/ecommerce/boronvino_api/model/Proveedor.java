@@ -1,4 +1,4 @@
-package main.java.com.ecommerce.boronvino_api.model;
+package com.ecommerce.boronvino_api.model;
 
 import jakarta.persistence.*;
 
