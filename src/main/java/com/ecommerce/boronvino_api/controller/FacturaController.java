@@ -3,10 +3,10 @@ package com.ecommerce.boronvino_api.controller;
 import com.ecommerce.boronvino_api.model.Factura;
 import com.ecommerce.boronvino_api.service.FacturaService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/facturas")
@@ -15,7 +15,6 @@ public class FacturaController {
     @Autowired
     private FacturaService facturaService;
 
-
     @GetMapping
     public List<Factura> listarTodas() {
         return facturaService.obtenerTodas();
@@ -23,12 +22,10 @@ public class FacturaController {
 
 
     @GetMapping("/{id}")
-    public ResponseEntity<Factura> buscarPorId(@PathVariable Integer id) {
-        return facturaService.obtenerPorId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
+    public Factura buscarPorId(@PathVariable Integer id) {
 
+        return facturaService.obtenerPorId(id).orElse(null);
+    }
 
     @PostMapping
     public Factura crearFactura(@RequestBody Factura factura) {
@@ -36,12 +33,26 @@ public class FacturaController {
     }
 
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarFactura(@PathVariable Integer id) {
-        if (facturaService.obtenerPorId(id).isPresent()) {
-            facturaService.eliminar(id);
-            return ResponseEntity.noContent().build();
+    @PutMapping("/{id}")
+    public Factura actualizarFactura(@PathVariable Integer id, @RequestBody Factura facturaDetalles) {
+        Optional<Factura> facturaExistente = facturaService.obtenerPorId(id);
+
+        if (facturaExistente.isPresent()) {
+            Factura factura = facturaExistente.get();
+
+            factura.setDescripcion(facturaDetalles.getDescripcion());
+            factura.setCantidad(facturaDetalles.getCantidad());
+            factura.setValorTotal(facturaDetalles.getValorTotal());
+            factura.setFecha(facturaDetalles.getFecha());
+
+
+            return facturaService.guardar(factura);
         }
-        return ResponseEntity.notFound().build();
+        return null;
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminarFactura(@PathVariable Integer id) {
+        facturaService.eliminar(id);
     }
 }

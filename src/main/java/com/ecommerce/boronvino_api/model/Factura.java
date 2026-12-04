@@ -17,7 +17,6 @@ public class Factura {
     private String descripcion;
     private Integer cantidad;
 
-
     @Column(name = "valor_total", precision = 12, scale = 2)
     private BigDecimal valorTotal;
 
@@ -30,7 +29,6 @@ public class Factura {
 
     @ManyToOne
     @JoinColumn(name = "id_forma_de_pago")
-    private FormaPago formaDePago;
-
+    private FormaPago formaPago;
 
 }
