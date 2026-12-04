@@ -30,7 +30,7 @@ public class Factura {
 
     @ManyToOne
     @JoinColumn(name = "id_forma_de_pago")
-    private FormaDePago formaDePago;
+    private FormaPago formaDePago;
 
 
 }

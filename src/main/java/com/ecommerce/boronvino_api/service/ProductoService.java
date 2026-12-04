@@ -30,15 +30,16 @@ public class ProductoService {
     }
 
     public Optional<Producto> actualizar(Long id, Producto datos) {
-        Optional<Producto> encontrado = productoRepository.findById(id);
-        if (encontrado.isEmpty()) {
-            return Optional.empty();
-        }
-        Producto producto = encontrado.get();
-        producto.setNombre(datos.getNombre());
-        producto.setDescripcion(datos.getDescripcion());
-        producto.setPrecio(datos.getPrecio());
-        return Optional.of(productoRepository.save(producto));
+        return productoRepository.findById(id).map(producto -> {
+            producto.setNombre(datos.getNombre());
+            producto.setDescripcion(datos.getDescripcion());
+            producto.setPrecio(datos.getPrecio());
+            producto.setStock(datos.getStock());
+            if (datos.getCategoria() != null) {
+                producto.setCategoria(datos.getCategoria());
+            }
+            return productoRepository.save(producto);
+        });
     }
 
     public boolean eliminar(Long id) {
