@@ -14,8 +14,8 @@ public class FormaPago {
     private Long id_forma_de_pago;
     private String nombre;
 
-    // @OneToMany(mappedBy = "factura")
-    // private List<factura> facturas = new ArrayList<>();
+    @OneToMany(mappedBy = "factura")
+    private List<Factura> facturas = new ArrayList<>();
 
     public Long getId_forma_de_pago() {
         return id_forma_de_pago;
