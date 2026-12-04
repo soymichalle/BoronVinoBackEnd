@@ -1,12 +1,12 @@
 package com.ecommerce.boronvino_api.service;
 
 import com.ecommerce.boronvino_api.dto.request.ProveedorRequest;
+import com.ecommerce.boronvino_api.exception.RecursoNoEncontradoException;
 import com.ecommerce.boronvino_api.model.Proveedor;
 import com.ecommerce.boronvino_api.repository.ProveedorRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 
@@ -25,7 +25,7 @@ public class ProveedorService {
     public Proveedor buscarPorId(Long id) {
         return proveedorRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "No existe el plan con id " + id
+                        "No existe la forma de pago con id " + id
                 ));
     }
 
