@@ -1,9 +1,9 @@
 package com.ecommerce.boronvino_api.controller;
 
-import com.ecommerce.boronvino_api.dto.LoginRequest;
-import com.ecommerce.boronvino_api.dto.RegistroRequest;
-import com.ecommerce.boronvino_api.dto.TokenResponse;
-import com.ecommerce.boronvino_api.dto.UsuarioResponse;
+import com.ecommerce.boronvino_api.dto.request.LoginRequest;
+import com.ecommerce.boronvino_api.dto.request.RegistroRequest;
+import com.ecommerce.boronvino_api.dto.response.TokenResponse;
+import com.ecommerce.boronvino_api.dto.response.UsuarioResponse;
 import com.ecommerce.boronvino_api.model.Cliente;
 import com.ecommerce.boronvino_api.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
