@@ -1,7 +1,7 @@
 package com.ecommerce.boronvino_api.service;
 
-import com.ecommerce.boronvino_api.dto.LoginRequest;
-import com.ecommerce.boronvino_api.dto.RegistroRequest;
+import com.ecommerce.boronvino_api.dto.request.LoginRequest;
+import com.ecommerce.boronvino_api.dto.request.RegistroRequest;
 import com.ecommerce.boronvino_api.exception.CredencialesInvalidasException;
 import com.ecommerce.boronvino_api.exception.RecursoNoEncontradoException;
 import com.ecommerce.boronvino_api.exception.ReglaDeNegocioException;
