@@ -25,14 +25,15 @@ public class Cliente {
     @Column(name = "contrasena",nullable = false, length = 255)
     private String contrasena;
 
-    @Column(name = "permisos", length = 20)
-    private String permisos;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "permisos", nullable = false, length = 20)
+    private Permisos permisos;
 
 
     public Cliente() {
     }
 
-    public Cliente(Long idCliente, String nombre, String correoElectronico, String numeroTelefono, String contrasena, String permisos) {
+    public Cliente(Long idCliente, String nombre, String correoElectronico, String numeroTelefono, String contrasena, Permisos permisos) {
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.correoElectronico = correoElectronico;
@@ -81,11 +82,11 @@ public class Cliente {
         this.contrasena = contrasena;
     }
 
-    public String getPermisos() {
+    public Permisos getPermisos() {
         return permisos;
     }
 
-    public void setPermisos(String permisos) {
+    public void setPermisos(Permisos permisos) {
         this.permisos = permisos;
     }
 }

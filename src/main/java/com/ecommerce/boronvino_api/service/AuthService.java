@@ -8,9 +8,9 @@ import com.ecommerce.boronvino_api.exception.ReglaDeNegocioException;
 import com.ecommerce.boronvino_api.model.Permisos;
 import com.ecommerce.boronvino_api.model.Cliente;
 import com.ecommerce.boronvino_api.repository.ClienteRepository;
-import org.springframework.security.core.token.TokenService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.ecommerce.boronvino_api.service.TokenService;
 
 @Service
 public class AuthService {
@@ -38,11 +38,13 @@ public class AuthService {
     }
 
     public String login(LoginRequest request) {
-        Cliente cliente = clienteRepository.existsByCorreoElectronico(request.correoElectronico())
-                .orElseThrow(() -> new CredencialesInvalidasException());
+        Cliente cliente = clienteRepository.findByCorreoElectronico(request.correoElectronico())
+                .orElseThrow(() -> new CredencialesInvalidasException("Credenciales inválidas"));
+
         if (!passwordEncoder.matches(request.contrasena(), cliente.getContrasena())) {
-            throw new CredencialesInvalidasException();
+            throw new CredencialesInvalidasException("Credenciales inválidas");
         }
+
         return tokenService.generar(cliente);
     }
 

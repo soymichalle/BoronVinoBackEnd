@@ -1,6 +1,7 @@
 package com.ecommerce.boronvino_api.config;
 
 import com.ecommerce.boronvino_api.model.Cliente;
+import com.ecommerce.boronvino_api.model.Permisos;
 import com.ecommerce.boronvino_api.repository.ClienteRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
@@ -25,7 +26,7 @@ public class DatosIniciales {
                         "Administrador BoronVino",
                         correoAdmin,
                         contrasenaAdmin,
-                        "ADMIN"
+                        Permisos.ADMIN
                 );
             }
         };
@@ -36,7 +37,7 @@ public class DatosIniciales {
                                  String nombre,
                                  String correoElectronico,
                                  String contrasena,
-                                 String permisos) {
+                                 Permisos permisos) {
         if (clienteRepository.existsByCorreoElectronico(correoElectronico)) {
             return;
         }
