@@ -3,7 +3,7 @@ package com.ecommerce.boronvino_api.controller;
 import com.ecommerce.boronvino_api.dto.request.LoginRequest;
 import com.ecommerce.boronvino_api.dto.request.RegistroRequest;
 import com.ecommerce.boronvino_api.dto.response.TokenResponse;
-import com.ecommerce.boronvino_api.dto.response.UsuarioResponse;
+import com.ecommerce.boronvino_api.dto.response.ClienteResponse;
 import com.ecommerce.boronvino_api.model.Cliente;
 import com.ecommerce.boronvino_api.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.token.TokenService;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -29,9 +30,9 @@ public class AuthController {
 
     @PostMapping("/registro")
     @Operation(summary = "Crea una cuenta de cliente")
-    public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody RegistroRequest request) {
+    public ResponseEntity<ClienteResponse> registrar(@Valid @RequestBody RegistroRequest request) {
         Cliente creado = authService.registrar(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(UsuarioResponse.desde(creado));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ClienteResponse.desde(creado));
     }
 
     @PostMapping("/login")
