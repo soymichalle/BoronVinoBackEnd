@@ -62,18 +62,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filtros(
             HttpSecurity http,
-            JwtAuthenticationConverter jwtAuthenticationConverter
+            JwtAuthenticationConverter jwtAuthenticationConverter,
+            CorsConfigurationSource corsConfigurationSource   // <- agregar
     ) throws Exception {
 
         http
                 .csrf(csrf -> csrf.disable())
-
-                .cors(cors -> cors.configurationSource(corsConfigurationSource(null)))
-
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))   // <- sin el null
                 .sessionManagement(sesion ->
                         sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
-
+                
                 .authorizeHttpRequests(reglas -> reglas
 
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
