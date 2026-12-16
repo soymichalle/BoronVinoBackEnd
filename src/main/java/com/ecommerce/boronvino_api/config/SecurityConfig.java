@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -38,6 +39,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filtros(HttpSecurity http) throws Exception {
         http
+                .cors(Customizer.withDefaults())
                 // No necesitamos protección CSRF porque usamos JWT sin sesiones.
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sesion -> sesion.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -154,8 +156,8 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource(@Value("${cors.origenes}") List<String> origenes) {
         CorsConfiguration permisos = new CorsConfiguration();
         permisos.setAllowedOrigins(origenes);
-        permisos.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
-        permisos.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        permisos.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        permisos.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
         UrlBasedCorsConfigurationSource fuente = new UrlBasedCorsConfigurationSource();
         fuente.registerCorsConfiguration("/api/**", permisos);
         return fuente;
